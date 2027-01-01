@@ -2,23 +2,41 @@ from src.decrypt import decrypt
 from src.encrypt import encrypt
 
 while True:
-    task_type = input("1. Encrypt\n2. Decrypt\n:")
-
-    user_input = input("Message: ")
-    shift_input = input("Shift: ")
-
-    if user_input == "quit" or shift_input == "quit" or task_type == "quit":
-        break
+    ui_text = """
+======================================================
+=  welcome to dypher!                                =
+=  what are you going to do? encrypt? or decrypt?    =
+=  1. encrypt (type 1)                               =
+=  2. decrypt (type 2)                               =
+=  3. exit (type 3)                                  =
+======================================================"""
+    print(ui_text)
+    task_type = input("=> ")
 
     result = ""
 
-    task_type = int(task_type)
-    shift_input = int(shift_input)
-    if task_type == 1:
+    if task_type == "1":
+        user_input = input("\nText to encrypt: ")
+        shift_input = input("Alphabetical shift: ")
+
+        shift_input = int(shift_input)
+        if shift_input == 0 or shift_input % 26 == 0:
+            print("\nNOTE: It is recommended not to use 0, 26, and 26's multiples. So try again with other alphabetical shifts.")
+            continue
+
         encrypted_output = encrypt(shift_input, user_input)
-        result += encrypted_output
-    elif task_type == 2:
+        result += f"\nEncrypted with {shift_input}: {encrypted_output}"
+
+    elif task_type == "2":
+        user_input = input("\nText to decrypt: ")
+        shift_input = input("Alphabetical shift: ")
+
+        shift_input = int(shift_input)
+
         decrypted_output = decrypt(shift_input, user_input)
-        result += decrypted_output
+        result += f"\nDecrypted with {shift_input}: {decrypted_output}"
+
+    elif task_type == "3":
+        break
 
     print(result)
