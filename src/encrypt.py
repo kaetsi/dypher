@@ -1,5 +1,8 @@
 def encrypt(shift_input, user_input):
     encrypted_result = ""
+
+    if 26 < shift_input:
+        shift_input %= 26
     
     for char in user_input:
         char_ascii = ord(char)
