@@ -20,8 +20,8 @@ while True:
         shift_input = input("Alphabetical shift: ")
 
         shift_input = int(shift_input)
-        if shift_input == 0 or shift_input % 26 == 0:
-            print("\nNOTE: It is recommended not to use 0, 26, and 26's multiples. So try again with other alphabetical shifts.")
+        if shift_input == 0 or shift_input % 26 == 0 or shift_input % 10 == 0:
+            print("\nNOTE: It is recommended not to use 0, 10, 26, 10's multiples, and 26's multiples. So try again with other alphabetical shifts.")
             continue
 
         encrypted_output = encrypt(shift_input, user_input)

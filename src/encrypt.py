@@ -1,8 +1,6 @@
 def encrypt(shift_input, user_input):
     encrypted_result = ""
-
-    if 26 < shift_input:
-        shift_input %= 26
+    shift_input_w = shift_input
     
     for char in user_input:
         char_ascii = ord(char)
@@ -12,11 +10,24 @@ def encrypt(shift_input, user_input):
     
         encrypted_ascii = char_ascii
         if 65 <= char_ascii <= 90:
-            encrypted_ascii = char_ascii + shift_input
+            if 26 < shift_input_w:
+                shift_input_w %= 26
+                
+            encrypted_ascii = char_ascii + shift_input_w
             if 90 < encrypted_ascii:
-                encrypted_ascii = 65 + (shift_input - (90 - char_ascii)) - 1
+                encrypted_ascii = 65 + (shift_input_w - (90 - char_ascii)) - 1
+
+        elif 48 <= char_ascii <= 57:
+            if 10 < shift_input_w:
+                shift_input_w %= 10
+
+            encrypted_ascii = char_ascii + shift_input_w
+            if 57 < encrypted_ascii:
+                encrypted_ascii = 48 + (shift_input_w - (57 - char_ascii)) - 1
     
         encrypted_char = chr(encrypted_ascii)
         encrypted_result += encrypted_char
+
+        shift_input_w = shift_input
     
     return encrypted_result
