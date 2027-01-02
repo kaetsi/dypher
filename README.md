@@ -1,6 +1,9 @@
 # dypher
 
-A lightweight Python command-line application for learning and working with Caesar cipher encryption and decryption.
+**dypher** is a personal learning project built to explore the fundamentals of classical cryptography, ASCII character manipulation, and modular arithmetic in Python.
+
+> **Note:** Classical substitution ciphers like the Caesar cipher are for educational purposes only and are not secure for protecting sensitive data.
+
 
 ## Features
 
